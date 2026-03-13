@@ -7,13 +7,11 @@ let usersContainer = document.getElementById("users-container");
 // Getting users
 async function getUsers() {
   const users = await fetch(url).then((response) => response.json());
-  console.log(users);
 
   users.forEach((user) => {
     const address = user.address;
     const formattedAddress = `${address.suite}, ${address.street}, ${address.city}`;
 
-    // HTML for every card
     const html = `
         <button class="card">
             <p class="user-name">${user.name}</p>
@@ -23,7 +21,7 @@ async function getUsers() {
                 <p>${user.phone}</p>
             </div>
             <p class="address">${formattedAddress}</p>
-            <p>${address.geo.lat} ${address.geo.lng}</p>
+            <div class="map-container hidden"></div>
         </button>
     `;
 
@@ -33,9 +31,38 @@ async function getUsers() {
   // Adding event listeners
   const cards = document.querySelectorAll(".card");
   cards.forEach((card, i) =>
-    card.addEventListener("click", () =>
-      console.log(`Card: ${users[i].name} ${i}`)
-    )
+    card.addEventListener("click", () => {
+      const user = users[i];
+      const lat = user.address.geo.lat;
+      const lng = user.address.geo.lng;
+
+      const mapContainer = card.querySelector(".map-container");
+
+      const isActive = card.classList.contains("active-card");
+
+      document.querySelectorAll(".map-container").forEach((map) => {
+        map.classList.add("hidden");
+      });
+
+      document.querySelectorAll(".active-card").forEach((c) => {
+        c.classList.remove("active-card");
+      });
+
+      if (!isActive) {
+        mapContainer.classList.remove("hidden");
+        card.classList.add("active-card");
+
+        if (!mapContainer.innerHTML) {
+          mapContainer.innerHTML = `
+          <iframe
+            loading="lazy"
+            id="map"
+            src="https://maps.google.com/maps?q=${lat},${lng}&z=15&output=embed">
+          </iframe>
+          `;
+        }
+      }
+    })
   );
 }
 

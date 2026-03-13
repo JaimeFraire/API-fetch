@@ -12,12 +12,13 @@ html {
   width: 100%;
   padding: 24px;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  grid-template-rows: 1fr;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
   gap: 8px;
 }
 
 .card {
+  height: 200px;
   text-align: left;
   padding: 24px;
   background-color: whitesmoke;
@@ -25,11 +26,15 @@ html {
   border-radius: 16px;
   box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
   cursor: pointer;
-  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, height 0.6s ease;
 }
 
 .card:hover {
   transform: scale(1.01);
+}
+
+.active-card {
+  height: 400px;
 }
 
 .user-name {
@@ -54,4 +59,19 @@ html {
   overflow: hidden;
   text-overflow: ellipsis;
   font-size: 14px;
+}
+
+#map {
+  width: 100%;
+  height: 200px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 16px;
+  opacity: 1;
+  transition: opacity 0.05s ease, height 1s ease;
+}
+
+.hidden iframe {
+  height: 0px !important;
+  opacity: 0;
 }
