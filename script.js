@@ -16,11 +16,15 @@ async function getUsers() {
         <button class="card">
             <p class="user-name">${user.name}</p>
             <div class="user-info">
-                <p>${user.username}</p>
-                <p>${user.email}</p>
-                <p>${user.phone}</p>
+                <p class="username">@${user.username}</p>
+                <p><span><i class="fa-regular fa-envelope"></i></span>${
+                  user.email
+                }</p>
+                <p><span><i class="fa-solid fa-phone"></i></span>${
+                  user.phone.split(" ")[0]
+                }</p>
+                <p class="address"><span><i class="fa-solid fa-location-dot"></i></span>${formattedAddress}</p>
             </div>
-            <p class="address">${formattedAddress}</p>
             <div class="map-container hidden"></div>
         </button>
     `;

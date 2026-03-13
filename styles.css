@@ -8,20 +8,30 @@ html {
   font-family: inter;
 }
 
+body {
+  background-color: #0c0a09;
+}
+
+h1 {
+  margin-top: 20px;
+  text-align: center;
+  color: white;
+}
+
 #users-container {
   width: 100%;
   padding: 24px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   align-items: center;
-  gap: 8px;
+  gap: 24px;
 }
 
 .card {
   height: 200px;
   text-align: left;
   padding: 24px;
-  background-color: whitesmoke;
+  background-color: #171717;
   border: 1px solid lightgray;
   border-radius: 16px;
   box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
@@ -33,6 +43,10 @@ html {
   transform: scale(1.01);
 }
 
+.card:focus {
+  outline: none;
+}
+
 .active-card {
   height: 400px;
 }
@@ -41,13 +55,14 @@ html {
   margin-bottom: 12px;
   font-size: 20px;
   font-weight: 600;
+  color: white;
 }
 
 .user-info {
   margin-bottom: 20px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 8px;
   font-size: 14px;
   color: gray;
 }
@@ -59,6 +74,10 @@ html {
   overflow: hidden;
   text-overflow: ellipsis;
   font-size: 14px;
+}
+
+span {
+  margin-right: 8px;
 }
 
 #map {
