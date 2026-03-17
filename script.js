@@ -1,5 +1,5 @@
 // API
-const url = "https://dummyjson.com/users";
+const url = "https://dummyjson.com/users/search?q=";
 
 // Elements
 let usersContainer = document.getElementById("users-container");
@@ -13,8 +13,10 @@ let currentPage = 1;
 let usersPerPage = 6;
 
 // Getting users
-async function getUsers() {
-  const data = await fetch(url).then((response) => response.json());
+async function getUsers(query) {
+  const data = await fetch(`${url}${query}`).then((response) =>
+    response.json()
+  );
   allUsers = data.users;
   filteredUsers = allUsers;
 
@@ -52,7 +54,7 @@ function renderUsers(users) {
   const cards = document.querySelectorAll(".card");
   cards.forEach((card, i) =>
     card.addEventListener("click", () => {
-      const user = allUsers[i];
+      const user = usersToShow[i];
       const lat = user.address.coordinates.lat;
       const lng = user.address.coordinates.lng;
 
@@ -112,17 +114,8 @@ function pagination(users) {
 
 searchIn.addEventListener("input", (e) => {
   e.preventDefault();
-  const value = searchIn.value.toLowerCase();
-
-  filteredUsers = allUsers.filter(
-    (user) =>
-      user.firstName.toLowerCase().includes(value) ||
-      user.lastName.toLowerCase().includes(value) ||
-      user.email.toLowerCase().includes(value) ||
-      user.username.toLowerCase().includes(value)
-  );
-
-  renderUsers(filteredUsers);
+  const value = e.target.value.toLowerCase();
+  getUsers(value);
 });
 
-getUsers();
+getUsers("");
