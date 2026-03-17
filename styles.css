@@ -18,11 +18,39 @@ h1 {
   color: white;
 }
 
+form {
+  width: 50%;
+  margin: 12px auto;
+  display: flex;
+  gap: 12px;
+}
+
+form input {
+  width: 100%;
+  height: 48px;
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 16px;
+}
+
+form input:focus {
+  outline: 2px solid lightgray;
+}
+
+form button {
+  padding: 0 24px;
+  background-color: white;
+  border-radius: 16px;
+  font-family: inter;
+  font-weight: 500;
+}
+
 #users-container {
   width: 100%;
   padding: 24px;
+  padding-top: 8px;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   align-items: center;
   gap: 24px;
 }
@@ -93,4 +121,25 @@ span {
 .hidden iframe {
   height: 0px !important;
   opacity: 0;
+}
+
+#page-selector {
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+#page-selector button {
+  padding: 4px 12px;
+  background: none;
+  border: none;
+  border-radius: 16px;
+  font-size: 18px;
+  color: white;
+}
+
+#page-selector .active-page {
+  background-color: white;
+  color: black;
 }
